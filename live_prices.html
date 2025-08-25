@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Crop Prices</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Live Crop Prices</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="content">
+        <h2>Check real-time market prices for crops</h2>
+        <p>Enter the crop name to get the latest price updates.</p>
+        <input type="text" id="cropInput" placeholder="Enter crop name">
+        <button onclick="fetchCropPrice()">Get Price</button>
+        <div id="priceDisplay"></div>
+    </section>
+    
+    <script>
+        async function fetchCropPrice() {
+            let crop = document.getElementById("cropInput").value;
+            if (!crop) {
+                alert("Please enter a crop name.");
+                return;
+            }
+            
+            document.getElementById("priceDisplay").innerHTML = "Fetching live price for " + crop + "...";
+            
+            try {
+                let response = await fetch(`https://api.example.com/crop-prices?crop=${encodeURIComponent(crop)}`);
+                let data = await response.json();
+                
+                if (data.price) {
+                    document.getElementById("priceDisplay").innerHTML = `Current price of ${crop}: ₹${data.price} per kg`;
+                } else {
+                    document.getElementById("priceDisplay").innerHTML = "Price data not available for " + crop;
+                }
+            } catch (error) {
+                document.getElementById("priceDisplay").innerHTML = "Error fetching data. Please try again later.";
+            }
+        }
+    </script>
+    
+    <footer class="footer">
+        <p>&copy; 2025 AI Farming Assistant. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesticide Guidance</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Pesticide Guidance</h1>
+        <nav>
+            <ul>
+                <li><a href="features.html">Back to Features</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="content">
+        <h2>Get AI-powered pesticide recommendations</h2>
+        <p>Enter the crop name to receive suitable pesticide advice.</p>
+        <input type="text" id="pesticideInput" placeholder="Enter crop name">
+        <button onclick="getPesticideAdvice()">Get Advice</button>
+    </section>
+    
+    <script>
+        function getPesticideAdvice() {
+            let crop = document.getElementById("pesticideInput").value;
+            alert("Fetching pesticide guidance for " + crop);
+        }
+    </script>
+    
+    <footer class="footer">
+        <p>&copy; 2025 AI Farming Assistant. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Started - Farming Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        function showForm(formType) {
+            if (formType === 'login') {
+                document.getElementById('login-form').style.display = 'block';
+                document.getElementById('signup-form').style.display = 'none';
+            } else {
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('signup-form').style.display = 'block';
+            }
+        }
+    </script>
+</head>
+<body>
+    <header class="header">
+        <h1>Farming Assistant</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#steps">How to Use</a></li>
+                <li><a href="#login">Login / Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="login" class="auth-section">
+        <h2>Welcome to Farming Assistant</h2>
+        
+        <div class="toggle-buttons">
+            <button class="btn" onclick="showForm('login')">Login</button>
+            <button class="btn" onclick="showForm('signup')">Sign Up</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" action="dashboard.html" method="POST">
+            <h3>Login</h3>
+            <label for="login-email">Email:</label>
+            <input type="email" id="login-email" name="email" required>
+            
+            <label for="login-password">Password:</label>
+            <input type="password" id="login-password" name="password" required>
+            
+            <button type="submit" class="btn">Login</button>
+        </form>
+
+        <!-- Sign-Up Form (Initially Hidden) -->
+        <form id="signup-form" action="register.php" method="POST" style="display: none;">
+            <h3>Sign Up</h3>
+            <label for="signup-name">Full Name:</label>
+            <input type="text" id="signup-name" name="name" required>
+
+            <label for="signup-email">Email:</label>
+            <input type="email" id="signup-email" name="email" required>
+            
+            <label for="signup-password">Password:</label>
+            <input type="password" id="signup-password" name="password" required>
+
+            <label for="signup-confirm-password">Confirm Password:</label>
+            <input type="password" id="signup-confirm-password" name="confirm_password" required>
+            
+            <button type="submit" class="btn">Sign Up</button>
+        </form>
+    </section>
+
+    <section id="steps" class="steps-section">
+        <h2>How to Use Farming Assistant</h2>
+        <ol>
+            <li><strong>Login / Sign Up:</strong> Create an account or log in.</li>
+            <li><strong>Check Crop Health:</strong> Get AI-driven insights on plant diseases.</li>
+            <li><strong>View Market Prices:</strong> Stay updated on real-time crop rates.</li>
+            <li><strong>Pesticide Suggestions:</strong> Receive recommendations for effective pest control.</li>
+            <li><strong>Harvest Time Alerts:</strong> Know the best time to harvest for maximum yield.</li>
+        </ol>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 AI Farming Assistant. All rights reserved.</p>
+    </footer>
+</body>
+</html>

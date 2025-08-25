@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimal Harvest Time</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Optimal Harvest Time</h1>
+        <nav>
+            <ul>
+                <li><a href="features.html">Back to Features</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="content">
+        <h2>Find the best time to harvest your crops</h2>
+        <p>Enter the crop name to get AI-driven harvest timing advice.</p>
+        <input type="text" id="harvestInput" placeholder="Enter crop name">
+        <button onclick="getHarvestTiming()">Get Timing</button>
+    </section>
+    
+    <script>
+        function getHarvestTiming() {
+            let crop = document.getElementById("harvestInput").value;
+            alert("Fetching optimal harvest time for " + crop);
+        }
+    </script>
+    
+    <footer class="footer">
+        <p>&copy; 2025 AI Farming Assistant. All rights reserved.</p>
+    </footer>
+</body>
+</html>
